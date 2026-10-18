@@ -516,7 +516,8 @@ async function loadAnnouncements() {
         }
         content = content?.trim();
 
-        if (content && content.length > 0) {
+        // Placeholder content like "**" has no letters or digits: keep the default text
+        if (content && /[\p{L}\p{N}]/u.test(content)) {
             // Split on double newlines for paragraphs, single newlines become <br>
             const paragraphs = content.split(/\n\n+/).filter(p => p.trim());
             announcementText.innerHTML = paragraphs
