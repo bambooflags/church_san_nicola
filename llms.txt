@@ -1,0 +1,16 @@
+# Parafia Prawosławna Św. Mikołaja w Toruniu
+
+> Orthodox Parish of St. Nicholas in Toruń: the Orthodox parish church of St. Nicholas (Parafia Prawosławna Św. Mikołaja) at Podgórna 69, 87-100 Toruń, Poland. Services: Saturday at 17:00; Sunday at 11:00. The site is in Polish, with English, Ukrainian, Russian and Italian versions chosen in the language menu.
+
+## Parish
+- Address: Podgórna 69, 87-100 Toruń, Poland
+- Telephone: +48606910655
+- Email: kshajduczenia@tlen.pl
+- Services: Saturday at 17:00; Sunday at 11:00
+- Map: https://www.openstreetmap.org/?mlat=53.0138&mlon=18.6056
+
+## Main pages
+- [Home](https://www.cerkiewtorun.pl/): services, announcements, history and contact.
+
+## Optional
+- [Sitemap](https://www.cerkiewtorun.pl/sitemap.xml)

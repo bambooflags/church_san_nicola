@@ -6,6 +6,8 @@ on:
     paths:
       - 'posts/**.md'
       - 'scripts/build_posts_index.py'
+      - 'scripts/build_llms_txt.py'
+      - 'index.html'
   workflow_dispatch:
 
 permissions:
@@ -29,14 +31,17 @@ jobs:
       - name: Rebuild posts/index.json
         run: python3 scripts/build_posts_index.py
 
+      - name: Rebuild llms.txt
+        run: python3 scripts/build_llms_txt.py
+
       - name: Commit and push if changed
         run: |
-          if [[ -n "$(git status --porcelain posts/index.json)" ]]; then
+          if [[ -n "$(git status --porcelain posts/index.json llms.txt)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add posts/index.json
-            git commit -m "chore: rebuild posts index [skip ci]"
+            git add posts/index.json llms.txt
+            git commit -m "chore: rebuild posts index and llms.txt [skip ci]"
             git push
           else
-            echo "posts/index.json already up to date"
+            echo "posts/index.json and llms.txt already up to date"
           fi
