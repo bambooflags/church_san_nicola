@@ -312,6 +312,9 @@
             }
         }
 
+        var out = t.closest('a[href], [data-outbound-url]');
+        if (out) trackOutbound(out);
+
         var a = t.closest('a[href]');
         if (a) {
             var href = a.getAttribute('href') || '';
@@ -321,6 +324,29 @@
             else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) method = 'whatsapp';
             if (method) track('contact_click', { contact_method: method });
         }
+    }
+
+    // Any click on a link (or a button with data-outbound-url) that leaves the site.
+    function trackOutbound(node) {
+        var raw = node.getAttribute('data-outbound-url') || node.href;
+        var url;
+        try { url = new URL(raw, location.href); } catch (err) { return; }
+        if (!/^https?:$/.test(url.protocol)) return; // mailto/tel are contact_click
+        var host = url.hostname.replace(/^www\./, '');
+        if (host === location.hostname.replace(/^www\./, '')) return;
+        track('outbound_click', {
+            link_url: url.href,
+            link_domain: host,
+            link_text: node.textContent || '',
+            page_path: location.pathname,
+            transport_type: 'beacon'
+        });
+    }
+
+    function onAuxClick(e) {
+        if (e.button !== 1 || !e.target || !e.target.closest) return;
+        var out = e.target.closest('a[href], [data-outbound-url]');
+        if (out) trackOutbound(out);
     }
 
     function onChange(e) {
@@ -378,6 +404,7 @@
     }
 
     document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onAuxClick, true);
     document.addEventListener('change', onChange, true);
 
     document.addEventListener('DOMContentLoaded', function () {
