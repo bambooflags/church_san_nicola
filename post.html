@@ -2,14 +2,9 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RXHW71QXB6"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-RXHW71QXB6');
-    </script>
+    <!-- Cookie consent + Google Analytics (GA4): gtag.js loads only after a yes -->
+    <link rel="stylesheet" href="consent.css">
+    <script src="consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parafia Prawosławna Św. Mikołaja w Toruniu</title>
     <meta name="description" content="Parafia Prawosławna pw. Św. Mikołaja w Toruniu.">
@@ -37,8 +32,8 @@
                 <ul class="nav-menu">
                     <li><a href="index.html#home" data-key="nav-home">Strona Główna</a></li>
                     <li><a href="index.html#about" data-key="nav-about">O Nas</a></li>
-                    <li><a href="index.html#services" data-key="nav-services">Nabożeństwa</a></li>
-                    <li><a href="index.html#contact" data-key="nav-contact">Kontakt</a></li>
+                    <li><a href="index.html#services" data-key="nav-services" data-track="cta" data-track-label="service_times" data-track-location="nav">Nabożeństwa</a></li>
+                    <li><a href="index.html#contact" data-key="nav-contact" data-track="cta" data-track-label="contact" data-track-location="nav">Kontakt</a></li>
                 </ul>
                 <div class="language-selector">
                     <select id="language-select" aria-label="Wybierz język">
@@ -75,8 +70,8 @@
                 <div class="footer-section">
                     <h3 data-key="footer-parish">Parafia Prawosławna Św. Mikołaja</h3>
                     <p>Podgórna 69, 87-100 Toruń, Poland</p>
-                    <a href="https://maps.app.goo.gl/gvNeytdZkLkNAUy39" target="_blank" class="maps-button maps-button-footer" data-key="open-maps">Otwórz w Google Maps</a>
-                    <p>Tel: 606 910 655</p>
+                    <a href="https://maps.app.goo.gl/gvNeytdZkLkNAUy39" target="_blank" class="maps-button maps-button-footer" data-key="open-maps" data-track="cta" data-track-label="open_maps" data-track-location="footer">Otwórz w Google Maps</a>
+                    <p>Tel: <a href="tel:+48606910655" class="footer-tel">606 910 655</a></p>
                 </div>
                 <div class="footer-section">
                     <h3 data-key="footer-jurisdiction">Jurysdykcja</h3>
@@ -91,6 +86,10 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Parafia Prawosławna Św. Mikołaja w Toruniu</p>
+                <p class="footer-legal">
+                    <a href="polityka-prywatnosci.html" data-privacy-link>Polityka prywatności</a>
+                    <button type="button" data-consent-reset>Ustawienia cookies</button>
+                </p>
             </div>
         </div>
     </footer>

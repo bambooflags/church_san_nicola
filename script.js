@@ -567,7 +567,7 @@ async function loadLatestPosts() {
                     <time class="post-card-date" datetime="${escapeHtml(p.date)}">${escapeHtml(displayDate)}</time>
                     <h3 class="post-card-title">${safeTitle}</h3>
                     <p class="post-card-summary">${safeSummary}</p>
-                    <a class="post-card-link" href="post.html?slug=${safeSlug}">${escapeHtml(readMore)}</a>
+                    <a class="post-card-link" href="post.html?slug=${safeSlug}" data-track="select" data-track-type="post" data-track-id="${safeSlug}">${escapeHtml(readMore)}</a>
                 </article>
             `;
         }).join('');
