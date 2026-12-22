@@ -1149,6 +1149,26 @@ html {
     font-style: italic;
 }
 
+.post-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.post-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
 .post-error {
     max-width: 600px;
     margin: 3rem auto;
