@@ -1,0 +1,28 @@
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-key="footer-parish">{{footer_parish}}</h3>
+                    <p>{{address}}</p>
+                    <a href="{{map_url}}" target="_blank" class="maps-button maps-button-footer" data-key="open-maps" data-track="cta" data-track-label="open_maps" data-track-location="footer">Otwórz w Google Maps</a>
+                    <p>Tel: <a href="{{phone_href}}" class="footer-tel">{{phone}}</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-key="footer-jurisdiction">Jurysdykcja</h3>
+                    <p data-key="footer-jurisdiction-text">{{diocese}}</p>
+                    <p data-key="footer-archbishop">{{bishop}}</p>
+                </div>
+                <div class="footer-section"{{services_hidden}}>
+                    <h3 data-key="footer-services">Nabożeństwa</h3>
+{{footer_services}}
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 {{name}}</p>
+                <p class="footer-legal">
+                    <a href="polityka-prywatnosci.html" data-privacy-link>Polityka prywatności</a>
+                    <button type="button" data-consent-reset>Ustawienia cookies</button>
+                </p>
+            </div>
+        </div>
+    </footer>

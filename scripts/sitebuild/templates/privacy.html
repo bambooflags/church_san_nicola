@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <!-- Cookie consent + Google Analytics (GA4): gtag.js loads only after a yes -->
+    <link rel="stylesheet" href="consent.css">
+    <script src="consent.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polityka prywatności | {{name}}</title>
+    <meta name="description" content="Polityka prywatności i plików cookies strony Parafii Prawosławnej pw. Św. Mikołaja w Toruniu.">
+    <link rel="canonical" href="https://www.cerkiewtorun.pl/polityka-prywatnosci.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="styles.css?v={{build_id}}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:wght@400;600&family=Open+Sans:wght@300;400;500&display=swap">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="display:flex;align-items:center;gap:1rem;text-decoration:none">
+                    <img src="images/icons/orthodox-cross.svg" alt="" class="church-icon" width="32" height="32">
+                    <h1 class="church-name" data-key="church-name">{{name}}</h1>
+                </a>
+            </div>
+            <nav class="navigation">
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu nawigacji">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html#home" data-key="nav-home">Strona Główna</a></li>
+                    <li><a href="index.html#about" data-key="nav-about">O Nas</a></li>
+                    <li{{services_hidden}}><a href="index.html#services" data-key="nav-services" data-track="cta" data-track-label="service_times" data-track-location="nav">Nabożeństwa</a></li>
+                    <li><a href="index.html#contact" data-key="nav-contact" data-track="cta" data-track-label="contact" data-track-location="nav">Kontakt</a></li>
+                </ul>
+                <div class="language-selector">
+                    <select id="language-select" aria-label="Wybierz język">
+                        <option value="pl">Polski</option>
+                        <option value="en">English</option>
+                        <option value="uk">Українська</option>
+                        <option value="ru">Русский</option>
+                        <option value="it">Italiano</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="post-main">
+        <div class="container">
+            <a href="index.html" class="post-back" data-key="post-back-home">← Strona główna</a>
+            <article class="post-article legal-page">
+                <h1>Polityka prywatności i plików cookies</h1>
+                <p>Ostatnia aktualizacja: 15 grudnia 2026 r.</p>
+
+                <h2>Administrator</h2>
+                <p>Administratorem strony www.cerkiewtorun.pl jest Parafia Prawosławna pw. Św. Mikołaja w Toruniu, {{street_ul}}, {{postal_city}}. Kontakt: <a href="mailto:{{email}}">{{email}}</a>, tel. <a href="{{phone_href}}">{{phone}}</a>.</p>
+
+                <h2>Twój wybór przy pierwszej wizycie</h2>
+                <p>Przy pierwszej wizycie strona pokazuje okno z trzema przyciskami o tej samej wadze:</p>
+                <ul>
+                    <li><strong>Akceptuj wszystkie</strong>: włącza statystyki odwiedzin (Google Analytics).</li>
+                    <li><strong>Odrzuć nieniezbędne</strong>: strona działa bez statystyk; nic nie jest mierzone.</li>
+                    <li><strong>Zarządzaj preferencjami</strong>: pozwala samodzielnie włączyć lub wyłączyć kategorię „Analityka” i zapisać wybór.</li>
+                </ul>
+                <p>Zamknięcie okna bez wyboru oznacza brak zgody. Wybór obowiązuje przez 12 miesięcy, potem zapytamy ponownie.</p>
+
+                <h2>Niezbędne (zawsze włączone)</h2>
+                <p>Strona zapisuje w pamięci przeglądarki (localStorage) tylko Twój wybór dotyczący cookies (klucz <code>cerkiew-consent</code>: zgoda tak lub nie oraz data wyboru) i wybrany język strony (klucz <code>selectedLanguage</code>). Te dane nie opuszczają Twojego urządzenia i nie służą do śledzenia.</p>
+
+                <h2>Analityka (tylko za Twoją zgodą)</h2>
+                <p>Jeśli wyrazisz zgodę, korzystamy z Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia), aby wiedzieć, ile osób odwiedza stronę, które podstrony są czytane i skąd przychodzą odwiedzający. Statystyki są anonimowe:</p>
+                <ul>
+                    <li>adres IP jest skracany przez Google i nie jest zapisywany;</li>
+                    <li>sygnały reklamowe i personalizacja reklam są zawsze wyłączone;</li>
+                    <li>nie przesyłamy do Google imion, adresów e-mail, numerów telefonu ani treści formularzy;</li>
+                    <li>Google Analytics zapisuje pliki cookies <code>_ga</code> i <code>_ga_*</code>, ważne do 2 lat;</li>
+                    <li>dane mogą być przetwarzane także poza Europejskim Obszarem Gospodarczym, na podstawie standardowych klauzul umownych i ram EU-US Data Privacy Framework.</li>
+                </ul>
+                <p>Podstawą prawną jest Twoja zgoda (art. 6 ust. 1 lit. a RODO).</p>
+
+                <h2>Nic nie ładuje się przed Twoją zgodą</h2>
+                <p>Dopóki nie wybierzesz „Akceptuj wszystkie” lub nie włączysz „Analityki”, strona nie pobiera żadnego skryptu Google Analytics i nie wysyła do Google żadnych danych.</p>
+
+                <h2>Jak zmienić wybór</h2>
+                <p>W każdej chwili możesz zmienić lub wycofać zgodę przez link <button type="button" data-consent-reset>Ustawienia cookies</button> w stopce każdej strony. Po wycofaniu zgody usuwamy pliki cookies <code>_ga</code> z Twojej przeglądarki. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania.</p>
+
+                <h2>Inne usługi zewnętrzne</h2>
+                <p>Strona pobiera czcionki z Google Fonts, ogłoszenia parafialne z arkusza Google oraz (na stronach aktualności) bibliotekę marked.js z jsDelivr. Przycisk Facebook i link do Google Maps otwierają serwisy zewnętrzne dopiero po kliknięciu.</p>
+
+                <h2>Twoje prawa</h2>
+                <p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu i wycofania zgody, a także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+            </article>
+        </div>
+    </main>
+
+{{footer}}
+
+    <script src="content.js?v={{build_id}}" defer></script>
+    <script src="script.js?v={{build_id}}" defer></script>
+</body>
+</html>

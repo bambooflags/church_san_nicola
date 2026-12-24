@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <!-- Cookie consent + Google Analytics (GA4): gtag.js loads only after a yes -->
+    <link rel="stylesheet" href="consent.css">
+    <script src="consent.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{name}}</title>
+    <meta name="description" content="Parafia Prawosławna pw. Św. Mikołaja w Toruniu.">
+    <link rel="canonical" href="https://www.cerkiewtorun.pl/post.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="styles.css?v={{build_id}}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:wght@400;600&family=Open+Sans:wght@300;400;500&display=swap">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="display:flex;align-items:center;gap:1rem;text-decoration:none">
+                    <img src="images/icons/orthodox-cross.svg" alt="" class="church-icon" width="32" height="32">
+                    <h1 class="church-name" data-key="church-name">{{name}}</h1>
+                </a>
+            </div>
+            <nav class="navigation">
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu nawigacji">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html#home" data-key="nav-home">Strona Główna</a></li>
+                    <li><a href="index.html#about" data-key="nav-about">O Nas</a></li>
+                    <li{{services_hidden}}><a href="index.html#services" data-key="nav-services" data-track="cta" data-track-label="service_times" data-track-location="nav">Nabożeństwa</a></li>
+                    <li><a href="index.html#contact" data-key="nav-contact" data-track="cta" data-track-label="contact" data-track-location="nav">Kontakt</a></li>
+                </ul>
+                <div class="language-selector">
+                    <select id="language-select" aria-label="Wybierz język">
+                        <option value="pl">Polski</option>
+                        <option value="en">English</option>
+                        <option value="uk">Українська</option>
+                        <option value="ru">Русский</option>
+                        <option value="it">Italiano</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="post-main">
+        <div class="container">
+            <a href="index.html" class="post-back" data-key="post-back-home">← Strona główna</a>
+            <article class="post-article" id="post-article" hidden>
+                <header>
+                    <h1 id="post-title"></h1>
+                    <p class="post-meta" id="post-date"></p>
+                </header>
+                <p class="post-pl-only" id="post-pl-only" data-key="post-pl-only" hidden></p>
+                <div class="post-body" id="post-body"></div>
+            </article>
+            <div class="post-error" id="post-error" hidden>
+                <p data-key="post-not-found">Post nie znaleziony.</p>
+            </div>
+        </div>
+    </main>
+
+{{footer}}
+
+    <script src="content.js?v={{build_id}}" defer></script>
+    <script src="script.js?v={{build_id}}" defer></script>
+    <script src="post-viewer.js?v={{build_id}}" defer></script>
+</body>
+</html>

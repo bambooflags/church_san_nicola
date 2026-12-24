@@ -1,14 +1,56 @@
 [
-  {
-    "slug": "2026-12-22-swieta-bozego-narodzenia",
+ {
+  "slug": "2026-12-22-swieta-bozego-narodzenia",
+  "date": "2026-12-22",
+  "hide_after": "2026-12-27",
+  "t": {
+   "pl": {
     "title": "Boże Narodzenie 2026: porządek nabożeństw",
-    "date": "2026-12-22",
     "summary": "Nabożeństwa od 23 do 27 grudnia: molebien w środę o 18:00, nabożeństwo wieczorne w czwartek o 16:00, Liturgia w piątek o 11:00."
-  },
-  {
-    "slug": "2026-12-22-spotkanie-wigilijne",
-    "title": "Nasz proboszcz na Wojewódzkim Spotkaniu Wigilijnym 2026",
-    "date": "2026-12-22",
-    "summary": "Ks. mitrat płk Mikołaj Hajduczenia wziął udział w spotkaniu organizowanym przez Marszałka Województwa Kujawsko-Pomorskiego."
+   },
+   "en": {
+    "title": "Christmas 2026: schedule of services",
+    "summary": "Services from 23 to 27 December: Molebien on Wednesday at 6:00 PM, evening service on Thursday at 4:00 PM, Liturgy on Friday at 11:00 AM."
+   },
+   "uk": {
+    "title": "Різдво Христове 2026: розклад богослужінь",
+    "summary": "Богослужіння з 23 до 27 грудня: молебень у середу о 18:00, вечірнє богослужіння в четвер о 16:00, Літургія в п'ятницю об 11:00."
+   },
+   "ru": {
+    "title": "Boże Narodzenie 2026: porządek nabożeństw",
+    "summary": "Nabożeństwa od 23 do 27 grudnia: molebien w środę o 18:00, nabożeństwo wieczorne w czwartek o 16:00, Liturgia w piątek o 11:00."
+   },
+   "it": {
+    "title": "Boże Narodzenie 2026: porządek nabożeństw",
+    "summary": "Nabożeństwa od 23 do 27 grudnia: molebien w środę o 18:00, nabożeństwo wieczorne w czwartek o 16:00, Liturgia w piątek o 11:00."
+   }
   }
+ },
+ {
+  "slug": "2026-12-22-spotkanie-wigilijne",
+  "date": "2026-12-22",
+  "hide_after": "",
+  "t": {
+   "pl": {
+    "title": "Nasz proboszcz na Wojewódzkim Spotkaniu Wigilijnym 2026",
+    "summary": "Ks. mitrat płk Mikołaj Hajduczenia wziął udział w spotkaniu organizowanym przez Marszałka Województwa Kujawsko-Pomorskiego."
+   },
+   "en": {
+    "title": "Our parish priest at the 2026 Voivodeship Christmas Gathering",
+    "summary": "Fr. Mitred Archpriest Col. Mikołaj Hajduczenia took part in the gathering organised by the Marshal of the Kuyavian-Pomeranian Voivodeship."
+   },
+   "uk": {
+    "title": "Наш настоятель на Воєводській різдвяній зустрічі 2026",
+    "summary": "Митрофорний протоієрей полковник Миколай Гайдученя взяв участь у зустрічі, організованій маршалком Куявсько-Поморського воєводства."
+   },
+   "ru": {
+    "title": "Nasz proboszcz na Wojewódzkim Spotkaniu Wigilijnym 2026",
+    "summary": "Ks. mitrat płk Mikołaj Hajduczenia wziął udział w spotkaniu organizowanym przez Marszałka Województwa Kujawsko-Pomorskiego."
+   },
+   "it": {
+    "title": "Nasz proboszcz na Wojewódzkim Spotkaniu Wigilijnym 2026",
+    "summary": "Ks. mitrat płk Mikołaj Hajduczenia wziął udział w spotkaniu organizowanym przez Marszałka Województwa Kujawsko-Pomorskiego."
+   }
+  }
+ }
 ]
