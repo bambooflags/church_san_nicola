@@ -331,6 +331,14 @@ body {
     margin-bottom: 1rem;
 }
 
+#announcement-text a {
+    color: inherit;
+}
+
+#announcement-text ul {
+    margin: 0 0 1rem 1.5rem;
+}
+
 #announcement-text p:last-child {
     margin-bottom: 0;
 }
@@ -383,6 +391,7 @@ body {
     font-size: 1rem;
     line-height: 1.8;
     color: var(--dark-gray);
+    white-space: pre-line; /* keeps the editors' line breaks */
 }
 
 .about-image-placeholder {
@@ -1152,6 +1161,17 @@ html {
 .post-body img {
     max-width: 100%;
     height: auto;
+}
+
+.post-pl-only {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--cream);
+    border-left: 4px solid var(--warm-gold);
+}
+
+.post-body ul {
+    margin: 0 0 1.25rem 1.5rem;
 }
 
 .post-gallery {
