@@ -3,7 +3,7 @@ import re
 from datetime import date
 from urllib.parse import urlsplit
 
-from .text import LANGS
+from .text import LANGS, international
 
 SLUG = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*")
 PHOTO_SRC = re.compile(r"images/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*")
@@ -39,8 +39,9 @@ class _Checker:
             self.fail(path, "must have a text for each language")
         elif required and not value["pl"].strip():
             self.fail(path, "needs a Polish text")
-        if not set(value.get("stale", [])) <= set(LANGS[1:]):
-            self.fail(path, "has an unknown language in stale")
+        stale = value.get("stale", [])
+        if not isinstance(stale, list) or any(lang not in LANGS[1:] for lang in stale):
+            self.fail(path, "has a wrong list of languages in stale")
 
     def filled(self, path: str) -> None:
         value = self.get(path, str)
@@ -50,8 +51,12 @@ class _Checker:
     def url(self, path: str) -> None:
         value = self.get(path, str)
         if value is not None:
-            parts = urlsplit(value)
-            if parts.scheme not in ("http", "https") or not parts.netloc:
+            try:
+                parts = urlsplit(value)
+                valid = parts.scheme in ("http", "https") and bool(parts.netloc)
+            except ValueError:
+                valid = False
+            if not valid:
                 self.fail(path, "must be a web address starting with https://")
 
     def day(self, path: str, optional: bool = False) -> None:
@@ -89,7 +94,7 @@ class _Checker:
 
 def service_ids(site) -> set:
     rows = site.get("service_names") if isinstance(site, dict) else None
-    return {r["id"] for r in rows or [] if isinstance(r, dict) and isinstance(r.get("id"), str)}
+    return {r["id"] for r in (rows if isinstance(rows, list) else []) if isinstance(r, dict) and isinstance(r.get("id"), str)}
 
 
 def check_site(site) -> list[str]:
@@ -120,7 +125,8 @@ def check_site(site) -> list[str]:
     for name in ("street", "postal", "city", "priest"):
         c.filled(f"contact.{name}")
     phone = c.get("contact.phone", str)
-    if phone is not None and not re.fullmatch(r"\+?[\d\s().-]{7,}", phone.strip()):
+    if phone is not None and not (re.fullmatch(r"\+?[\d\s().-]+", phone.strip())
+                                  and re.fullmatch(r"\+(48\d{9}|(?!48)\d{8,15})", international(phone))):
         c.fail("contact.phone", "must be a phone number")
     email = c.get("contact.email", str)
     if email is not None and not re.fullmatch(r"[^@\s?&<>\"']+@[^@\s?&<>\"']+\.[a-zA-Z]{2,}", email):

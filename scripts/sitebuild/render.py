@@ -8,10 +8,11 @@ from pathlib import Path
 from build_llms_txt import build_llms_txt
 
 from . import services as sv
-from .text import LANGS, is_fallback, js_json, md_to_html, resolve, tel_href, time_label
+from .text import LANGS, international, is_fallback, js_json, md_to_html, resolve, tel_href, time_label
 
 BASE = "https://www.cerkiewtorun.pl"
 TEMPLATES = Path(__file__).parent / "templates"
+PHOTO_WIDTHS = (480, 768, 1200)
 PRIVACY_UPDATED = "2026-12-24"
 _CROSS = '<img src="images/icons/orthodox-cross.svg" alt="" class="service-icon" width="48" height="48">'
 _BUILD_ONLY = ("days", "days-regular", "schedule-date", "schedule-day", "schedule-time", "schedule-service")
@@ -82,7 +83,7 @@ def _keyed(tag: str, key: str, words: dict, attrs: str = "") -> str:
 
 def _picture(photo: dict, key: str, cls: str, sizes: str, wrapper: str = "", attrs: str = 'loading="lazy"') -> str:
     def srcset(ext: str) -> str:
-        small = [f'{photo["src"]}-{w}.{ext} {w}w' for w in (480, 768, 1200)]
+        small = [f'{photo["src"]}-{w}.{ext} {w}w' for w in PHOTO_WIDTHS]
         return ", ".join([*small, f'{photo["src"]}.{ext} {photo["w"]}w'])
 
     return "\n".join([
@@ -142,7 +143,7 @@ def church(site: dict) -> dict:
         "name": site["home"]["name"]["pl"],
         "alternateName": "Orthodox Parish of St. Nicholas in Toruń",
         "url": BASE,
-        "telephone": tel_href(contact["phone"]).removeprefix("tel:"),
+        "telephone": international(contact["phone"]),
         "email": contact["email"],
         "address": {"@type": "PostalAddress", "streetAddress": contact["street"],
                     "addressLocality": contact["city"], "postalCode": contact["postal"], "addressCountry": "PL"},
@@ -156,6 +157,14 @@ def church(site: dict) -> dict:
 def _json_ld(site: dict) -> str:
     out = json.dumps(church(site), ensure_ascii=False, indent=2)
     return out.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
+def photo_files(site: dict, posts: list[dict]) -> list[str]:
+    """Every image file the pages will ask for."""
+    pages = [*site["home"]["photos"], site["history"]["photo"], site["contact"]["photo"]]
+    files = {f'{p["src"]}{size}.{ext}' for p in pages
+             for size in ("", *(f"-{w}" for w in PHOTO_WIDTHS)) for ext in ("webp", "jpeg")}
+    return sorted(files | {f'{p["src"]}.webp' for post in posts for p in post["photos"]})
 
 
 # --- whole files ------------------------------------------------------------
@@ -257,6 +266,7 @@ def all_files(site: dict, posts: list[dict], build_id: str) -> dict[str, str]:
     posts = sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
     names, values = _names(site), _page_values(site, build_id)
     index = [{"slug": p["slug"], "date": p["date"], "hide_after": p["hide_after"],
+              **_heading(p, "pl"),  # read by script.js copies cached before December 2026
               "t": {lang: _heading(p, lang) for lang in LANGS}} for p in posts]
     polish = [{"slug": p["slug"], "date": p["date"], **_heading(p, "pl")} for p in posts]
     files = {

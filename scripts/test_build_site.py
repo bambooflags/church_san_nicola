@@ -54,6 +54,13 @@ class BuildTest(unittest.TestCase):
         (self.tmp / "content/site.json").write_text(json.dumps(self.site), encoding="utf-8")
         for p in self.posts:
             (folder / f"{p['slug']}.json").write_text(json.dumps(p), encoding="utf-8")
+        images = self.tmp / "images/posts/x"
+        images.mkdir(parents=True, exist_ok=True)
+        (images / "1.webp").touch()
+        for name in ("church", "inside", "image1", "image2"):
+            for size in ("", "-480", "-768", "-1200"):
+                for ext in ("webp", "jpeg"):
+                    (self.tmp / f"images/{name}{size}.{ext}").touch()
 
     def build(self, out="out"):
         self.write()
@@ -250,6 +257,8 @@ class BuildTest(unittest.TestCase):
         self.assertEqual([p["slug"][-1] for p in index], ["b", "c", "a"])
         self.assertEqual(index[1]["hide_after"], "2026-06-01")
         self.assertEqual(index[0]["t"]["en"], {"title": "Title", "summary": "Summary"})
+        # A cached copy of the previous script.js reads these two
+        self.assertEqual((index[0]["title"], index[0]["summary"]), ("Tytuł", "Skrót"))
         self.assertIn("<lastmod>2026-12-22</lastmod>", self.read(out, "sitemap.xml"))
         self.posts = self.posts[:1]
         self.build()
@@ -283,6 +292,25 @@ class BuildTest(unittest.TestCase):
             schedule=[{"date": "24.12", "time": "10:00", "service": "vespers", "note": text()}])))
         self.assertIn("photos[0].src", broken(lambda: self.posts[0].update(
             photos=[{"src": "../x", "w": 1, "h": 1, "alt": text("a")}])))
+
+        self.assertIn("contact.map_url", broken(lambda: self.site["contact"].update(map_url="https://[abc")))
+        self.assertIn("home.title", broken(lambda: self.site["home"]["title"].update(stale=None)))
+        self.assertIn("home.title", broken(lambda: self.site["home"]["title"].update(stale=[{}])))
+        self.assertIn("service_names", broken(lambda: self.site.update(service_names=5)))
+        self.assertIn("images/nope", broken(lambda: self.site["home"]["photos"][0].update(src="images/nope")))
+        self.assertIn("images/posts/x/2.webp", broken(lambda: self.posts[0].update(
+            photos=[{"src": "images/posts/x/2", "w": 1, "h": 1, "alt": text("a")}])))
+        for phone in ("606 910 655 606 910 656", "-------", "123"):
+            self.assertIn("contact.phone", broken(lambda: self.site["contact"].update(phone=phone)))
+
+    def test_half_an_emoji_writes_nothing(self):
+        self.build(".")
+        before = (self.tmp / "index.html").read_bytes()
+        self.site["home"]["title"]["pl"] = "Boże \ud83c"
+        self.write()
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual((self.tmp / "index.html").read_bytes(), before)
 
     def test_broken_json_exits_2(self):
         self.write()

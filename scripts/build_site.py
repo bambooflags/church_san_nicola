@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
-from sitebuild.render import all_files  # noqa: E402
+from sitebuild.render import all_files, photo_files  # noqa: E402
 from sitebuild.validate import check_post, check_site, service_ids  # noqa: E402
 
 
@@ -25,7 +25,7 @@ class ContentError(ValueError):
 def _read(path: Path, name: str):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RecursionError) as exc:
         raise ContentError(f"{name}: cannot be read ({exc})") from exc
 
 
@@ -37,6 +37,9 @@ def load(root: Path) -> tuple[dict, list[dict]]:
         name = f"content/posts/{path.name}"
         posts.append(_read(path, name))
         problems += [f"{name}: {p}" for p in check_post(posts[-1], path.stem, service_ids(site))]
+    if not problems:
+        problems = [f"photo file is missing: {name}" for name in photo_files(site, posts)
+                    if not (root / name).is_file()]
     if problems:
         raise ContentError("\n".join(problems))
     return site, posts
@@ -52,10 +55,13 @@ def _build_id(site: dict, posts: list[dict]) -> str:
     return digest.hexdigest()[:12]
 
 
-def render(root: Path) -> tuple[str, dict[str, str]]:
+def render(root: Path) -> tuple[str, dict[str, bytes]]:
     site, posts = load(root)
     build_id = _build_id(site, posts)
-    return build_id, all_files(site, posts, build_id)
+    try:
+        return build_id, {name: text.encode("utf-8") for name, text in all_files(site, posts, build_id).items()}
+    except UnicodeEncodeError as exc:
+        raise ContentError(f"a text contains a broken character: {exc.object[max(exc.start - 20, 0):exc.start]}") from exc
 
 
 def _leftovers(out: Path, files: dict) -> list[str]:
@@ -65,10 +71,10 @@ def _leftovers(out: Path, files: dict) -> list[str]:
 
 def build(root: Path, out: Path) -> str:
     build_id, files = render(root)
-    for name, text in files.items():
+    for name, data in files.items():
         path = out / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
+        path.write_bytes(data)
     for name in _leftovers(out, files):
         (out / name).unlink()
     return build_id
@@ -76,8 +82,8 @@ def build(root: Path, out: Path) -> str:
 
 def differences(root: Path) -> list[str]:
     _, files = render(root)
-    changed = [name for name, text in files.items()
-               if not (root / name).exists() or (root / name).read_bytes() != text.encode("utf-8")]
+    changed = [name for name, data in files.items()
+               if not (root / name).exists() or (root / name).read_bytes() != data]
     return sorted(changed + _leftovers(root, files))
 
 

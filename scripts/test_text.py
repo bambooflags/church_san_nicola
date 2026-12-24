@@ -41,6 +41,12 @@ class MarkdownTest(unittest.TestCase):
         self.assertEqual(md_to_html("[x](javascript:alert)"), "<p>x</p>")
         self.assertNotIn("javascript:", md_to_html("[x](javascript:alert(1))"))
 
+    def test_web_address_without_https_becomes_a_link(self):
+        self.assertEqual(md_to_html("[F](www.facebook.com/cerkiewtorun)"),
+                         '<p><a href="https://www.facebook.com/cerkiewtorun">F</a></p>')
+        self.assertEqual(md_to_html("[F](parafia.pl)"), '<p><a href="https://parafia.pl">F</a></p>')
+        self.assertEqual(md_to_html("[F](data:text.html/x)"), "<p>F</p>")
+
     def test_html_is_escaped(self):
         self.assertEqual(md_to_html("<script>x</script>"), "<p>&lt;script&gt;x&lt;/script&gt;</p>")
         self.assertNotIn('"onclick', md_to_html('[x](https://a.pl/"onclick=1)'))
@@ -66,7 +72,8 @@ class SmallHelpersTest(unittest.TestCase):
     def test_tel_href(self):
         self.assertEqual(tel_href("606 910 655"), "tel:+48606910655")
         self.assertEqual(tel_href("+49 30 123"), "tel:+4930123")
-        self.assertEqual(tel_href("0048 606-910-655"), "tel:+48606910655")
+        for typed in ("0048 606-910-655", "48 606 910 655", "+48 (0)606 910 655", "0 606 910 655"):
+            self.assertEqual(tel_href(typed), "tel:+48606910655", typed)
 
 
 if __name__ == "__main__":

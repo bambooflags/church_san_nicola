@@ -7,6 +7,7 @@ LANGS = ("pl", "en", "uk", "ru", "it")
 
 _LINK = re.compile(r"\[([^\]\n]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)")
 _SAFE_URL = re.compile(r"(?:https?://|mailto:|tel:)", re.I)
+_BARE_URL = re.compile(r"[\w-]+(?:\.[\w-]+)+(?:[/?#].*)?")
 _SLOT = re.compile("\x00(\\d+)\x00")
 
 
@@ -29,6 +30,8 @@ def _inline(line: str) -> str:
 
     def keep(match: re.Match) -> str:
         label, url = match.groups()
+        if _BARE_URL.fullmatch(url):
+            url = f"https://{url}"
         if not _SAFE_URL.match(url):
             return label
         links.append(f'<a href="{url}">{label}</a>')
@@ -83,11 +86,18 @@ def time_label(hhmm: str, lang: str) -> str:
     return f"{h % 12 or 12}:{minute} {'AM' if h < 12 else 'PM'}"
 
 
-def tel_href(phone: str) -> str:
-    """tel: link; a number without a country code is Polish."""
+def international(phone: str) -> str:
+    """'+48606910655'; a number without a country code is Polish."""
+    phone = phone.strip().replace("(0)", "")
     digits = re.sub(r"\D", "", phone)
-    if phone.strip().startswith("+"):
-        return f"tel:+{digits}"
+    if phone.startswith("+"):
+        return f"+{digits}"
     if digits.startswith("00"):
-        return f"tel:+{digits[2:]}"
-    return f"tel:+48{digits}"
+        return f"+{digits[2:]}"
+    if len(digits) == 11 and digits.startswith("48"):
+        return f"+{digits}"
+    return f"+48{digits.removeprefix('0')}"
+
+
+def tel_href(phone: str) -> str:
+    return f"tel:{international(phone)}"

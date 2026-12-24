@@ -319,6 +319,7 @@ body {
 }
 
 #announcement-text {
+    overflow-wrap: break-word;
     color: var(--white);
     font-size: 1.1rem;
     line-height: 1.7;
@@ -1095,6 +1096,7 @@ html {
 }
 
 .post-body {
+    overflow-wrap: break-word;
     color: var(--dark-gray);
     font-size: 1.05rem;
     line-height: 1.75;
