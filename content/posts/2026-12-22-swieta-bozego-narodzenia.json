@@ -1,0 +1,89 @@
+{
+  "slug": "2026-12-22-swieta-bozego-narodzenia",
+  "date": "2026-12-22",
+  "hide_after": "2026-12-27",
+  "title": {
+    "pl": "Boże Narodzenie 2026: porządek nabożeństw",
+    "en": "Christmas 2026: schedule of services",
+    "uk": "Різдво Христове 2026: розклад богослужінь",
+    "ru": "",
+    "it": ""
+  },
+  "summary": {
+    "pl": "Nabożeństwa od 23 do 27 grudnia: molebien w środę o 18:00, nabożeństwo wieczorne w czwartek o 16:00, Liturgia w piątek o 11:00.",
+    "en": "Services from 23 to 27 December: Molebien on Wednesday at 6:00 PM, evening service on Thursday at 4:00 PM, Liturgy on Friday at 11:00 AM.",
+    "uk": "Богослужіння з 23 до 27 грудня: молебень у середу о 18:00, вечірнє богослужіння в четвер о 16:00, Літургія в п'ятницю об 11:00.",
+    "ru": "",
+    "it": ""
+  },
+  "body": {
+    "pl": "Boże Narodzenie według kalendarza gregoriańskiego. Cerkiew św. Mikołaja, ul. Podgórna 69, Toruń.",
+    "en": "Christmas according to the Gregorian calendar. Church of St. Nicholas, ul. Podgórna 69, Toruń.",
+    "uk": "Різдво Христове за григоріанським календарем. Храм Святого Миколая, ul. Podgórna 69, Торунь.",
+    "ru": "",
+    "it": ""
+  },
+  "schedule": [
+    {
+      "date": "2026-12-23",
+      "time": "18:00",
+      "service": "molebien",
+      "note": {
+        "pl": "",
+        "en": "",
+        "uk": "",
+        "ru": "",
+        "it": ""
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:00",
+      "service": "evening",
+      "note": {
+        "pl": "Boże Narodzenie",
+        "en": "Christmas",
+        "uk": "Різдво Христове",
+        "ru": "",
+        "it": ""
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:00",
+      "service": "liturgy",
+      "note": {
+        "pl": "Boże Narodzenie",
+        "en": "Christmas",
+        "uk": "Різдво Христове",
+        "ru": "",
+        "it": ""
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "time": "17:00",
+      "service": "service",
+      "note": {
+        "pl": "",
+        "en": "",
+        "uk": "",
+        "ru": "",
+        "it": ""
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "time": "11:00",
+      "service": "service",
+      "note": {
+        "pl": "",
+        "en": "",
+        "uk": "",
+        "ru": "",
+        "it": ""
+      }
+    }
+  ],
+  "photos": []
+}

@@ -1,0 +1,317 @@
+{
+  "home": {
+    "name": {
+      "pl": "Parafia Prawosławna Św. Mikołaja w Toruniu",
+      "en": "St. Nicholas Orthodox Parish in Toruń",
+      "uk": "Православна парафія Св. Миколая в Торуні",
+      "ru": "Православный приход Св. Николая в Торуни",
+      "it": "Parrocchia Ortodossa di San Nicola a Toruń"
+    },
+    "title": {
+      "pl": "Parafia Prawosławna Św. Mikołaja w Toruniu",
+      "en": "St. Nicholas Orthodox Parish in Toruń",
+      "uk": "Православна парафія Св. Миколая в Торуні",
+      "ru": "Православный приход Св. Николая в Торуни",
+      "it": "Parrocchia Ortodossa di San Nicola a Toruń"
+    },
+    "subtitle": {
+      "pl": "Żywe centrum prawosławia w Toruniu, bogate w historię i duchowe piękno",
+      "en": "A vibrant center of Orthodoxy in Toruń, rich in history and spiritual beauty",
+      "uk": "Живий центр православ'я в Торуні, багатий на історію та духовну красу",
+      "ru": "Живой центр православия в Торуни, богатый историей и духовной красотой",
+      "it": "Un centro vibrante dell'ortodossia a Toruń, ricco di storia e bellezza spirituale"
+    },
+    "photos": [
+      {
+        "src": "images/church",
+        "w": 1920,
+        "h": 1280,
+        "alt": {
+          "pl": "Cerkiew prawosławna św. Mikołaja w Toruniu",
+          "en": "Orthodox Church of St. Nicholas in Toruń",
+          "uk": "",
+          "ru": "",
+          "it": ""
+        }
+      },
+      {
+        "src": "images/inside",
+        "w": 1920,
+        "h": 1280,
+        "alt": {
+          "pl": "Wnętrze cerkwi prawosławnej św. Mikołaja",
+          "en": "Interior of Orthodox Church of St. Nicholas",
+          "uk": "",
+          "ru": "",
+          "it": ""
+        }
+      },
+      {
+        "src": "images/image1",
+        "w": 1920,
+        "h": 1280,
+        "alt": {
+          "pl": "Ikonostas cerkwi św. Mikołaja w Toruniu",
+          "en": "Iconostasis of the Church of St. Nicholas in Toruń",
+          "uk": "",
+          "ru": "",
+          "it": ""
+        }
+      },
+      {
+        "src": "images/image2",
+        "w": 1920,
+        "h": 1280,
+        "alt": {
+          "pl": "Wnętrze drewnianej cerkwi prawosławnej",
+          "en": "Interior of the wooden Orthodox church",
+          "uk": "",
+          "ru": "",
+          "it": ""
+        }
+      }
+    ]
+  },
+  "announcement": {
+    "on": false,
+    "body": {
+      "pl": "",
+      "en": "",
+      "uk": "",
+      "ru": "",
+      "it": ""
+    },
+    "hide_after": ""
+  },
+  "service_names": [
+    {
+      "id": "vespers",
+      "name": {
+        "pl": "Wieczernia",
+        "en": "Vespers",
+        "uk": "Вечірня",
+        "ru": "Вечерня",
+        "it": "Vespri"
+      }
+    },
+    {
+      "id": "liturgy",
+      "name": {
+        "pl": "Święta Liturgia",
+        "en": "Divine Liturgy",
+        "uk": "Божественна Літургія",
+        "ru": "Божественная Литургия",
+        "it": "Divina Liturgia"
+      }
+    },
+    {
+      "id": "molebien",
+      "name": {
+        "pl": "Molebien",
+        "en": "Molebien (prayer service)",
+        "uk": "Молебень",
+        "ru": "Молебен",
+        "it": "Molebien (preghiera)"
+      }
+    },
+    {
+      "id": "evening",
+      "name": {
+        "pl": "Nabożeństwo wieczorne",
+        "en": "Evening service",
+        "uk": "Вечірнє богослужіння",
+        "ru": "Вечернее богослужение",
+        "it": "Funzione serale"
+      }
+    },
+    {
+      "id": "service",
+      "name": {
+        "pl": "Nabożeństwo",
+        "en": "Service",
+        "uk": "Богослужіння",
+        "ru": "Богослужение",
+        "it": "Funzione"
+      }
+    }
+  ],
+  "services": [
+    {
+      "weekday": 5,
+      "time": "17:00",
+      "service": "vespers"
+    },
+    {
+      "weekday": 6,
+      "time": "11:00",
+      "service": "liturgy"
+    }
+  ],
+  "history": {
+    "title": {
+      "pl": "Historia Parafii",
+      "en": "Parish History",
+      "uk": "Історія парафії",
+      "ru": "История прихода",
+      "it": "Storia della Parrocchia"
+    },
+    "blocks": [
+      {
+        "heading": {
+          "pl": "Wczesna obecność prawosławia w Toruniu",
+          "en": "Early Orthodox presence in Toruń",
+          "uk": "Рання присутність православ'я в Торуні",
+          "ru": "Раннее присутствие православия в Торуни",
+          "it": "Prima presenza ortodossa a Toruń"
+        },
+        "body": {
+          "pl": "Najwcześniejsza udokumentowana obecność prawosławia w Toruniu sięga 1668 roku. W latach 1724-1756 w Toruniu istniała już cerkiew prawosławna, służąca wspólnocie liczącej od kilkudziesięciu do kilkuset wiernych.",
+          "en": "The earliest documented presence of Orthodoxy in Toruń dates back to 1668. Between 1724 and 1756, an Orthodox church already existed in Toruń, serving a community that varied in size from several dozen to several hundred believers.",
+          "uk": "Найраніша задокументована присутність православ'я в Торуні сягає 1668 року. Між 1724 і 1756 роками в Торуні вже існувала православна церква, що служила громаді від кількох десятків до кількох сотень віруючих.",
+          "ru": "Самое раннее документированное присутствие православия в Торуни датируется 1668 годом. Между 1724 и 1756 годами в Торуни уже существовала православная церковь, служившая общине от нескольких десятков до нескольких сотен верующих.",
+          "it": "La presenza ortodossa più antica documentata a Toruń risale al 1668. Tra il 1724 e il 1756, a Toruń esisteva già una chiesa ortodossa, che serviva una comunità che variava da alcune decine a diverse centinaia di fedeli."
+        }
+      },
+      {
+        "heading": {
+          "pl": "Założenie parafii",
+          "en": "Founding of the Parish",
+          "uk": "Заснування парафії",
+          "ru": "Основание прихода",
+          "it": "Fondazione della Parrocchia"
+        },
+        "body": {
+          "pl": "Parafia Prawosławna w Toruniu została oficjalnie otwarta 28 kwietnia 1921 roku. Początkowo, w 1924 roku, tymczasowa drewniana kaplica została pozyskana z garnizonu wojskowego.",
+          "en": "The Orthodox Parish of Toruń was officially opened on April 28, 1921. Initially, in 1924, a temporary wooden chapel was acquired from the military garrison.",
+          "uk": "Православна парафія в Торуні була офіційно відкрита 28 квітня 1921 року. Спочатку, в 1924 році, тимчасова дерев'яна каплиця була отримана від військового гарнізону.",
+          "ru": "Православный приход в Торуни был официально открыт 28 апреля 1921 года. Первоначально, в 1924 году, временная деревянная часовня была получена от военного гарнизона.",
+          "it": "La Parrocchia Ortodossa di Toruń è stata ufficialmente aperta il 28 aprile 1921. Inizialmente, nel 1924, una cappella temporanea in legno fu acquisita dalla guarnigione militare."
+        }
+      },
+      {
+        "heading": {
+          "pl": "Obecny budynek cerkwi",
+          "en": "The Current Church Building",
+          "uk": "Поточна будівля церкви",
+          "ru": "Текущее здание церкви",
+          "it": "L'edificio della Chiesa Attuale"
+        },
+        "body": {
+          "pl": "Obecna drewniana cerkiew parafialna została ukończona i konsekrowana w 1929 roku. Budynek pierwotnie został zbudowany w 1839 roku i został zaadaptowany z dawnego budynku klasztornego w 1939 roku.",
+          "en": "The current wooden parish church was completed and consecrated in 1929. The building was originally constructed in 1839 and was adapted from a former monastery building in 1939.",
+          "uk": "Поточна дерев'яна парафіяльна церква була завершена і освячена в 1929 році. Будівля спочатку була побудована в 1839 році і була адаптована з колишньої монастирської будівлі в 1939 році.",
+          "ru": "Текущая деревянная приходская церковь была завершена и освящена в 1929 году. Здание первоначально было построено в 1839 году и было адаптировано из бывшего монастырского здания в 1939 году.",
+          "it": "L'attuale chiesa parrocchiale in legno è stata completata e consacrata nel 1929. L'edificio è stato originariamente costruito nel 1839 ed è stato adattato da un ex edificio monastico nel 1939."
+        }
+      }
+    ],
+    "photo": {
+      "src": "images/inside",
+      "w": 1920,
+      "h": 1280,
+      "alt": {
+        "pl": "Wnętrze cerkwi prawosławnej św. Mikołaja",
+        "en": "Interior of Orthodox Church of St. Nicholas",
+        "uk": "",
+        "ru": "",
+        "it": ""
+      }
+    }
+  },
+  "contact": {
+    "street": "Podgórna 69",
+    "postal": "87-100",
+    "city": "Toruń",
+    "map_url": "https://maps.app.goo.gl/gvNeytdZkLkNAUy39",
+    "priest": "ks. mitrat płk Mikołaj Hajduczenia",
+    "phone": "606 910 655",
+    "email": "kshajduczenia@tlen.pl",
+    "photo": {
+      "src": "images/image1",
+      "w": 1920,
+      "h": 1280,
+      "alt": {
+        "pl": "Widok cerkwi prawosławnej w Toruniu",
+        "en": "View of the Orthodox church in Toruń",
+        "uk": "",
+        "ru": "",
+        "it": ""
+      }
+    }
+  },
+  "facebook": {
+    "title": {
+      "pl": "Odwiedź nas na Facebooku",
+      "en": "Visit Us on Facebook",
+      "uk": "Відвідайте нас у Facebook",
+      "ru": "Посетите нас в Facebook",
+      "it": "Visitaci su Facebook"
+    },
+    "description": {
+      "pl": "Dołącz do naszej grupy na Facebooku, aby być częścią naszej wspólnoty online, dzielić się zdjęciami i uczestniczyć w dyskusjach.",
+      "en": "Join our Facebook group to be part of our online community, share photos, and participate in discussions.",
+      "uk": "Приєднуйтесь до нашої групи у Facebook, щоб бути частиною нашої онлайн-спільноти, ділитися фотографіями та брати участь у дискусіях.",
+      "ru": "Присоединяйтесь к нашей группе в Facebook, чтобы быть частью нашего онлайн-сообщества, делиться фотографиями и участвовать в дискуссиях.",
+      "it": "Unisciti al nostro gruppo Facebook per far parte della nostra comunità online, condividere foto e partecipare alle discussioni."
+    },
+    "point1": {
+      "pl": "Dołącz do wspólnoty parafialnej",
+      "en": "Join the parish community",
+      "uk": "Приєднуйтесь до парафіяльної спільноти",
+      "ru": "Присоединяйтесь к приходской общине",
+      "it": "Unisciti alla comunità parrocchiale"
+    },
+    "point2": {
+      "pl": "Zdjęcia z wydarzeń i nabożeństw",
+      "en": "Photos from events and services",
+      "uk": "Фотографії з подій та богослужінь",
+      "ru": "Фотографии с событий и богослужений",
+      "it": "Foto di eventi e servizi"
+    },
+    "point3": {
+      "pl": "Dyskusje i wymiana doświadczeń",
+      "en": "Discussions and sharing experiences",
+      "uk": "Дискусії та обмін досвідом",
+      "ru": "Дискуссии и обмен опытом",
+      "it": "Discussioni e condivisione di esperienze"
+    },
+    "button": {
+      "pl": "Dołącz do grupy Facebook",
+      "en": "Join Facebook Group",
+      "uk": "Приєднатися до групи Facebook",
+      "ru": "Присоединиться к группе Facebook",
+      "it": "Unisciti al Gruppo Facebook"
+    },
+    "note": {
+      "pl": "Kliknij aby odwiedzić naszą grupę",
+      "en": "Click to visit our group",
+      "uk": "Натисніть, щоб відвідати нашу групу",
+      "ru": "Нажмите, чтобы посетить нашу группу",
+      "it": "Clicca per visitare il nostro gruppo"
+    },
+    "url": "https://www.facebook.com/cerkiewtorun/"
+  },
+  "footer": {
+    "parish": {
+      "pl": "Parafia Prawosławna Św. Mikołaja",
+      "en": "St. Nicholas Orthodox Parish",
+      "uk": "Православна парафія Св. Миколая",
+      "ru": "Православный приход Св. Николая",
+      "it": "Parrocchia Ortodossa di San Nicola"
+    },
+    "diocese": {
+      "pl": "Diecezja Łódzko-Poznańska",
+      "en": "Diocese of Łódź-Poznań",
+      "uk": "Лодзько-Познанська єпархія",
+      "ru": "Лодзинско-Познанская епархия",
+      "it": "Diocesi di Łódź-Poznań"
+    },
+    "bishop": {
+      "pl": "Biskup Atanazy",
+      "en": "Bishop Atanazy",
+      "uk": "Єпископ Атанасій",
+      "ru": "Епископ Афанасий",
+      "it": "Vescovo Atanazy"
+    }
+  }
+}
