@@ -23,3 +23,7 @@ The Orthodox Parish of Toruń was officially opened on April 28, 1921. The curre
 ## Languages
 
 The website is available in Polish, English, Ukrainian, Russian, and Italian.
+
+## Editing
+
+Texts are in `content/`, and `python3 scripts/build_site.py` writes the pages. See [docs/posts.md](docs/posts.md).

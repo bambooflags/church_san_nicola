@@ -12,7 +12,7 @@ from .text import LANGS, is_fallback, js_json, md_to_html, resolve, tel_href, ti
 
 BASE = "https://www.cerkiewtorun.pl"
 TEMPLATES = Path(__file__).parent / "templates"
-PRIVACY_UPDATED = "2026-12-15"
+PRIVACY_UPDATED = "2026-12-24"
 _CROSS = '<img src="images/icons/orthodox-cross.svg" alt="" class="service-icon" width="48" height="48">'
 _BUILD_ONLY = ("days", "days-regular", "schedule-date", "schedule-day", "schedule-time", "schedule-service")
 _POINTS = (("point1", "group"), ("point2", "camera"), ("point3", "chat"))
